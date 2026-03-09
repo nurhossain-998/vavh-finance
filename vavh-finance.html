@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vavh Finance — Business Finance Manager</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap">
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --bg-primary: #f7f8fc;
+  --bg-secondary: #ffffff;
+  --bg-sidebar: #0f1117;
+  --bg-card: #ffffff;
+  --accent: #5b6af5;
+  --accent-light: #eef0ff;
+  --accent-dark: #3d4dd4;
+  --success: #22c55e;
+  --success-light: #dcfce7;
+  --danger: #ef4444;
+  --danger-light: #fee2e2;
+  --warning: #f59e0b;
+  --warning-light: #fef3c7;
+  --info: #06b6d4;
+  --info-light: #cffafe;
+  --text-primary: #0f1117;
+  --text-secondary: #6b7280;
+  --text-muted: #9ca3af;
+  --border: #e5e7eb;
+  --border-light: #f3f4f6;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+  --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
+  --sidebar-width: 260px;
+  --header-height: 64px;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg-primary);color:var(--text-primary);font-size:14px;line-height:1.6;min-height:100vh;display:flex;overflow-x:hidden}
+
+/* SIDEBAR */
+.sidebar{width:var(--sidebar-width);background:var(--bg-sidebar);min-height:100vh;position:fixed;left:0;top:0;bottom:0;display:flex;flex-direction:column;z-index:100;transition:transform var(--transition);overflow-y:auto}
+.sidebar-logo{padding:24px 24px 20px;border-bottom:1px solid rgba(255,255,255,0.06)}
+.sidebar-logo .logo-mark{display:flex;align-items:center;gap:10px}
+.sidebar-logo .logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--accent),#8b5cf6);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.sidebar-logo h1{font-family:var(--font-display);font-size:17px;font-weight:700;color:#fff;line-height:1.2}
+.sidebar-logo span{font-size:11px;color:rgba(255,255,255,0.4);font-weight:400;display:block}
+.sidebar-nav{padding:16px 12px;flex:1}
+.sidebar-section-label{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.25);padding:12px 12px 6px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius-sm);color:rgba(255,255,255,0.55);text-decoration:none;font-size:14px;font-weight:400;transition:all var(--transition);margin-bottom:2px;position:relative;cursor:pointer;border:none;background:none;width:100%;text-align:left}
+.nav-item:hover{background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.9)}
+.nav-item.active{background:rgba(91,106,245,0.2);color:#fff;font-weight:500}
+.nav-item.active::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:60%;background:var(--accent);border-radius:0 3px 3px 0}
+.nav-item .nav-icon{font-size:17px;width:20px;text-align:center}
+.sidebar-footer{padding:16px;border-top:1px solid rgba(255,255,255,0.06)}
+.sidebar-user{display:flex;align-items:center;gap:10px;padding:8px;border-radius:var(--radius-sm)}
+.sidebar-user .avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0}
+.sidebar-user .user-name{font-size:13px;font-weight:500;color:rgba(255,255,255,0.8)}
+.sidebar-user .user-role{font-size:11px;color:rgba(255,255,255,0.3)}
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:99}
+.sidebar-overlay.open{display:block}
+
+/* MAIN */
+.main-content{margin-left:var(--sidebar-width);flex:1;min-height:100vh;display:flex;flex-direction:column}
+.page{display:none}
+.page.active{display:flex;flex-direction:column;flex:1}
+
+/* TOPBAR */
+.topbar{height:var(--header-height);background:var(--bg-secondary);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 28px;gap:16px;position:sticky;top:0;z-index:50;box-shadow:var(--shadow-sm)}
+.topbar-title{font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--text-primary);flex:1}
+.topbar-subtitle{font-size:12px;color:var(--text-muted);font-weight:400}
+.topbar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hamburger{display:none;background:none;border:none;cursor:pointer;color:var(--text-primary);font-size:20px;padding:6px;border-radius:var(--radius-sm)}
+.page-content{padding:28px;flex:1}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:var(--radius-sm);font-family:var(--font-body);font-size:13.5px;font-weight:500;cursor:pointer;border:none;transition:all var(--transition);white-space:nowrap;text-decoration:none}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-dark);transform:translateY(-1px);box-shadow:0 4px 12px rgba(91,106,245,0.3)}
+.btn-secondary{background:var(--bg-primary);color:var(--text-primary);border:1px solid var(--border)}
+.btn-secondary:hover{background:var(--border)}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-danger:hover{background:#dc2626}
+.btn-sm{padding:6px 12px;font-size:12.5px}
+.btn-icon{padding:7px;border-radius:var(--radius-sm)}
+.btn-ghost{background:transparent;color:var(--text-secondary)}
+.btn-ghost:hover{background:var(--bg-primary);color:var(--text-primary)}
+.btn-export{background:var(--success-light);color:#166534;border:1px solid #bbf7d0}
+.btn-export:hover{background:#dcfce7;transform:translateY(-1px)}
+
+/* STAT CARDS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:28px}
+.stat-card{background:var(--bg-card);border-radius:var(--radius);padding:22px;border:1px solid var(--border);box-shadow:var(--shadow-sm);transition:all var(--transition);position:relative;overflow:hidden}
+.stat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.stat-card.investment::before{background:linear-gradient(90deg,var(--accent),#8b5cf6)}
+.stat-card.expenses::before{background:linear-gradient(90deg,var(--danger),#f97316)}
+.stat-card.products::before{background:linear-gradient(90deg,var(--warning),#eab308)}
+.stat-card.marketing::before{background:linear-gradient(90deg,var(--info),#6366f1)}
+.stat-card.balance::before{background:linear-gradient(90deg,var(--success),#10b981)}
+.card-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
+.card-icon{width:42px;height:42px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:20px}
+.stat-card.investment .card-icon{background:var(--accent-light)}
+.stat-card.expenses .card-icon{background:var(--danger-light)}
+.stat-card.products .card-icon{background:var(--warning-light)}
+.stat-card.marketing .card-icon{background:var(--info-light)}
+.stat-card.balance .card-icon{background:var(--success-light)}
+.card-label{font-size:12.5px;color:var(--text-secondary);font-weight:500;margin-bottom:4px}
+.card-value{font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--text-primary);line-height:1.1}
+.card-meta{font-size:12px;color:var(--text-muted);margin-top:6px}
+.card-change{font-size:12px;font-weight:600;padding:2px 8px;border-radius:20px}
+.card-change.positive{background:var(--success-light);color:#166534}
+.card-change.negative{background:var(--danger-light);color:#991b1b}
+
+/* SECTION CARDS */
+.section-card{background:var(--bg-card);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow-sm);margin-bottom:20px;overflow:hidden}
+.section-header{padding:18px 24px;border-bottom:1px solid var(--border-light);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.section-header h2{font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--text-primary)}
+.section-header p{font-size:13px;color:var(--text-muted);margin-top:2px}
+.section-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.section-body{padding:20px 24px}
+
+/* FILTER BAR */
+.filter-bar{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.search-wrap{position:relative;flex:1;min-width:200px}
+.search-wrap input{width:100%;padding:9px 14px 9px 38px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-primary);font-family:var(--font-body);font-size:13.5px;color:var(--text-primary);transition:border-color var(--transition)}
+.search-wrap input:focus{outline:none;border-color:var(--accent);background:#fff}
+.search-wrap .search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:15px}
+
+/* TABLE */
+.table-wrap{overflow-x:auto;border-radius:var(--radius-sm)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+thead th{padding:11px 14px;text-align:left;font-size:11.5px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-muted);background:var(--bg-primary);border-bottom:1px solid var(--border);white-space:nowrap;cursor:pointer;user-select:none;transition:color var(--transition)}
+thead th:hover{color:var(--text-primary)}
+thead th .sort-icon{margin-left:4px;opacity:0.5}
+thead th.sorted{color:var(--accent)}
+thead th.sorted .sort-icon{opacity:1}
+tbody tr{border-bottom:1px solid var(--border-light);transition:background var(--transition)}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:var(--bg-primary)}
+tbody td{padding:12px 14px;color:var(--text-primary);vertical-align:middle}
+.td-muted{color:var(--text-muted)}
+.td-actions{display:flex;gap:6px;align-items:center}
+.empty-state{text-align:center;padding:48px 20px;color:var(--text-muted)}
+.empty-state .empty-icon{font-size:40px;margin-bottom:12px;opacity:0.4}
+.empty-state p{font-size:14px}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:500}
+.badge-blue{background:var(--accent-light);color:var(--accent-dark)}
+.badge-green{background:var(--success-light);color:#166534}
+.badge-red{background:var(--danger-light);color:#991b1b}
+.badge-yellow{background:var(--warning-light);color:#92400e}
+.badge-cyan{background:var(--info-light);color:#155e75}
+.badge-gray{background:var(--border);color:var(--text-secondary)}
+.badge-purple{background:#f3e8ff;color:#7c3aed}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:1000;opacity:0;pointer-events:none;transition:opacity 0.2s;padding:20px}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--bg-card);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);width:100%;max-width:540px;max-height:90vh;overflow-y:auto;transform:scale(0.95) translateY(10px);transition:transform 0.2s cubic-bezier(0.34,1.56,0.64,1)}
+.modal-overlay.open .modal{transform:scale(1) translateY(0)}
+.modal-header{padding:22px 24px 16px;border-bottom:1px solid var(--border-light);display:flex;align-items:center;justify-content:space-between}
+.modal-header h3{font-family:var(--font-display);font-size:17px;font-weight:700}
+.modal-close{background:var(--bg-primary);border:none;cursor:pointer;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--text-secondary);transition:all var(--transition)}
+.modal-close:hover{background:var(--border);color:var(--text-primary)}
+.modal-body{padding:20px 24px}
+.modal-footer{padding:16px 24px;border-top:1px solid var(--border-light);display:flex;justify-content:flex-end;gap:10px}
+
+/* FORMS */
+.form-group{margin-bottom:16px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-label{display:block;font-size:13px;font-weight:500;color:var(--text-primary);margin-bottom:6px}
+.form-label .required{color:var(--danger);margin-left:2px}
+.form-control{width:100%;padding:9px 13px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-secondary);font-family:var(--font-body);font-size:14px;color:var(--text-primary);transition:border-color var(--transition),box-shadow var(--transition)}
+.form-control:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(91,106,245,0.1)}
+.form-control::placeholder{color:var(--text-muted)}
+select.form-control{cursor:pointer}
+textarea.form-control{resize:vertical;min-height:80px}
+.form-hint{font-size:12px;color:var(--text-muted);margin-top:4px}
+
+/* RECENT LIST */
+.recent-list{list-style:none}
+.recent-item{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--border-light)}
+.recent-item:last-child{border-bottom:none}
+.recent-item .tx-icon{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;background:var(--accent-light)}
+.recent-item .tx-info{flex:1;overflow:hidden}
+.recent-item .tx-name{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recent-item .tx-meta{font-size:12px;color:var(--text-muted)}
+.recent-item .tx-amount{font-family:var(--font-display);font-size:15px;font-weight:600}
+.recent-item .tx-amount.income{color:var(--success)}
+.recent-item .tx-amount.expense{color:var(--danger)}
+
+/* TOAST */
+.toast-container{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{background:var(--bg-sidebar);color:#fff;padding:12px 18px;border-radius:var(--radius-sm);font-size:13.5px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:10px;pointer-events:all;animation:toastIn 0.3s cubic-bezier(0.34,1.56,0.64,1) forwards;max-width:320px}
+.toast.success{border-left:3px solid var(--success)}
+.toast.error{border-left:3px solid var(--danger)}
+.toast.info{border-left:3px solid var(--accent)}
+.toast.removing{animation:toastOut 0.2s forwards}
+@keyframes toastIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes toastOut{to{opacity:0;transform:translateX(30px)}}
+
+/* MISC */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.progress-wrap{margin-bottom:14px}
+.progress-label{display:flex;justify-content:space-between;font-size:13px;color:var(--text-secondary);margin-bottom:5px}
+.progress-bar{height:8px;background:var(--bg-primary);border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;border-radius:20px;transition:width 0.6s cubic-bezier(0.4,0,0.2,1)}
+.file-upload{border:2px dashed var(--border);border-radius:var(--radius-sm);padding:20px;text-align:center;cursor:pointer;transition:all var(--transition);position:relative}
+.file-upload:hover{border-color:var(--accent);background:var(--accent-light)}
+.file-upload input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.file-upload .upload-icon{font-size:28px;margin-bottom:8px;color:var(--text-muted)}
+.file-upload p{font-size:13px;color:var(--text-muted)}
+.file-upload .filename{font-size:12px;color:var(--accent);font-weight:500;margin-top:6px}
+.product-total-badge{display:inline-flex;align-items:center;gap:5px;background:var(--accent-light);color:var(--accent-dark);padding:4px 12px;border-radius:20px;font-size:13px;font-weight:600}
+.divider{height:1px;background:var(--border-light);margin:16px 0}
+.fw-600{font-weight:600}
+.currency{font-family:var(--font-display);font-weight:600}
+.color-success{color:var(--success)}
+.color-danger{color:var(--danger)}
+.color-warning{color:var(--warning)}
+.color-accent{color:var(--accent)}
+
+/* SETTINGS */
+.setup-step{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--border-light)}
+.setup-step:last-child{border-bottom:none}
+.step-num{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--font-display);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step-content h4{font-size:14px;font-weight:600;margin-bottom:4px}
+.step-content p{font-size:13px;color:var(--text-secondary);line-height:1.6}
+.step-content a{color:var(--accent)}
+.token-status{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:var(--radius-sm);font-size:13px;margin-top:12px}
+.token-status.ok{background:var(--success-light);color:#166534}
+.token-status.bad{background:var(--danger-light);color:#991b1b}
+.token-status.none{background:var(--bg-primary);color:var(--text-muted);border:1px dashed var(--border)}
+.sync-toggle-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border-light)}
+.sync-toggle-row:last-child{border-bottom:none}
+.toggle-info h4{font-size:14px;font-weight:600}
+.toggle-info p{font-size:13px;color:var(--text-muted)}
+.toggle{position:relative;width:44px;height:24px;flex-shrink:0}
+.toggle input{opacity:0;width:0;height:0}
+.toggle-slider{position:absolute;inset:0;background:var(--border);border-radius:24px;cursor:pointer;transition:background 0.2s}
+.toggle-slider::before{content:'';position:absolute;width:18px;height:18px;background:#fff;border-radius:50%;left:3px;top:3px;transition:transform 0.2s;box-shadow:0 1px 3px rgba(0,0,0,0.2)}
+.toggle input:checked + .toggle-slider{background:var(--accent)}
+.toggle input:checked + .toggle-slider::before{transform:translateX(20px)}
+
+/* ANIMATIONS */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.page-content > *{animation:fadeInUp 0.3s ease forwards;opacity:0}
+.page-content > *:nth-child(1){animation-delay:0.05s}
+.page-content > *:nth-child(2){animation-delay:0.1s}
+.page-content > *:nth-child(3){animation-delay:0.15s}
+.page-content > *:nth-child(4){animation-delay:0.2s}
+.page-content > *:nth-child(5){animation-delay:0.25s}
+
+/* RESPONSIVE */
+@media(max-width:1024px){:root{--sidebar-width:240px}}
+@media(max-width:900px){.two-col{grid-template-columns:1fr}}
+@media(max-width:768px){
+  .sidebar{transform:translateX(calc(-1 * var(--sidebar-width)))}
+  .sidebar.open{transform:translateX(0)}
+  .main-content{margin-left:0}
+  .hamburger{display:flex}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .page-content{padding:16px}
+  .form-row{grid-template-columns:1fr}
+  .topbar{padding:0 16px}
+  .section-body{padding:16px}
+}
+@media(max-width:480px){
+  .stats-grid{grid-template-columns:1fr}
+  .modal{max-width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== SIDEBAR ===== -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">
+      <div class="logo-icon">💰</div>
+      <div>
+        <h1>Vavh Finance</h1>
+        <span>Business Finance Manager</span>
+      </div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="sidebar-section-label">Main Menu</div>
+    <button class="nav-item active" data-page="dashboard"><span class="nav-icon">📊</span> Dashboard</button>
+    <button class="nav-item" data-page="investments"><span class="nav-icon">💼</span> Investments</button>
+    <button class="nav-item" data-page="expenses"><span class="nav-icon">🧾</span> Business Expenses</button>
+    <button class="nav-item" data-page="products"><span class="nav-icon">📦</span> Product Expenses</button>
+    <button class="nav-item" data-page="marketing"><span class="nav-icon">📣</span> Marketing & Ads</button>
+    <div class="sidebar-section-label" style="margin-top:12px">Data</div>
+    <button class="nav-item" data-page="reports"><span class="nav-icon">📁</span> Reports / Export</button>
+    <div class="sidebar-section-label" style="margin-top:12px">System</div>
+    <button class="nav-item" data-page="settings"><span class="nav-icon">⚙️</span> Settings & Google Sheets</button>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="avatar">V</div>
+      <div>
+        <div class="user-name">Business Admin</div>
+        <div class="user-role">Finance Manager</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="main-content">
+
+  <!-- =============================== DASHBOARD PAGE =============================== -->
+  <div class="page active" id="page-dashboard">
+    <header class="topbar">
+      <button class="hamburger" id="hamburger">☰</button>
+      <div><div class="topbar-title">Dashboard</div><div class="topbar-subtitle">Business Finance Overview</div></div>
+      <div class="topbar-actions">
+        <button class="btn btn-secondary btn-sm" onclick="SheetsSync.syncAll()">🔄 Sync Sheets</button>
+        <button class="btn btn-export btn-sm" onclick="Exporter.exportAll()">⬇️ Export All CSV</button>
+      </div>
+    </header>
+    <main class="page-content">
+      <div class="stats-grid">
+        <div class="stat-card investment"><div class="card-header"><div><div class="card-label">Total Investment</div><div class="card-value" id="stat-investment">৳0.00</div></div><div class="card-icon">💼</div></div><div class="card-meta">All investor contributions</div></div>
+        <div class="stat-card expenses"><div class="card-header"><div><div class="card-label">Business Expenses</div><div class="card-value" id="stat-expenses">৳0.00</div></div><div class="card-icon">🧾</div></div><div class="card-meta">Employee-related spending</div></div>
+        <div class="stat-card products"><div class="card-header"><div><div class="card-label">Product Costs</div><div class="card-value" id="stat-products">৳0.00</div></div><div class="card-icon">📦</div></div><div class="card-meta">Materials & production</div></div>
+        <div class="stat-card marketing"><div class="card-header"><div><div class="card-label">Marketing Cost</div><div class="card-value" id="stat-marketing">৳0.00</div></div><div class="card-icon">📣</div></div><div class="card-meta">Ads & campaigns</div></div>
+        <div class="stat-card balance" id="balance-card"><div class="card-header"><div><div class="card-label">Current Balance</div><div class="card-value" id="stat-balance">৳0.00</div></div><div class="card-icon">💰</div></div><div class="card-meta"><span class="card-change positive">↑ Positive</span></div></div>
+      </div>
+      <div class="two-col">
+        <div class="section-card">
+          <div class="section-header"><div><h2>Recent Transactions</h2><p>Latest activity across all categories</p></div></div>
+          <div class="section-body" style="padding-top:8px;padding-bottom:8px"><ul class="recent-list" id="recentList"><div class="empty-state"><div class="empty-icon">📭</div><p>No transactions yet.</p></div></ul></div>
+        </div>
+        <div class="section-card">
+          <div class="section-header"><div><h2>Spending Breakdown</h2><p>How expenses are distributed</p></div></div>
+          <div class="section-body">
+            <div id="spendBreakdown"><p style="font-size:13px;color:var(--text-muted)">Add expenses to see the breakdown.</p></div>
+            <div class="divider"></div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <button class="btn btn-secondary btn-sm" onclick="navigate('investments')">💼 Manage Investments</button>
+              <button class="btn btn-secondary btn-sm" onclick="navigate('expenses')">🧾 Manage Expenses</button>
+              <button class="btn btn-secondary btn-sm" onclick="navigate('products')">📦 Manage Product Costs</button>
+              <button class="btn btn-secondary btn-sm" onclick="navigate('marketing')">📣 Manage Marketing</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section-card">
+        <div class="section-header"><div><h2>Quick Export</h2><p>Download any section as CSV</p></div></div>
+        <div class="section-body"><div style="display:flex;flex-wrap:wrap;gap:10px">
+          <button class="btn btn-export" onclick="Exporter.exportInvestments()">⬇️ Investments CSV</button>
+          <button class="btn btn-export" onclick="Exporter.exportExpenses()">⬇️ Expenses CSV</button>
+          <button class="btn btn-export" onclick="Exporter.exportProducts()">⬇️ Product Costs CSV</button>
+          <button class="btn btn-export" onclick="Exporter.exportMarketing()">⬇️ Marketing CSV</button>
+          <button class="btn btn-primary" onclick="Exporter.exportAll()">⬇️ Export All Data</button>
+        </div></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- =============================== INVESTMENTS PAGE =============================== -->
+  <div class="page" id="page-investments">
+    <header class="topbar">
+      <button class="hamburger">☰</button>
+      <div><div class="topbar-title">Investments</div><div class="topbar-subtitle">Track investor contributions</div></div>
+      <div class="topbar-actions">
+        <button class="btn btn-secondary btn-sm" onclick="SheetsSync.syncAll()">🔄 Sync Sheets</button>
+        <button class="btn btn-export btn-sm" onclick="Exporter.exportInvestments()">⬇️ Export CSV</button>
+        <button class="btn btn-primary btn-sm" onclick="Investments.openForm()">+ Add Investment</button>
+      </div>
+    </header>
+    <main class="page-content">
+      <div class="section-card">
+        <div class="section-header">
+          <div><h2>Investment Records</h2><p><span id="inv-totalCount">0 records</span> &nbsp;·&nbsp; Total: <strong id="inv-totalAmount">৳0.00</strong></p></div>
+          <div class="section-actions">
+            <button class="btn btn-export btn-sm" onclick="Exporter.exportInvestments()">⬇️ Export CSV</button>
+            <button class="btn btn-primary btn-sm" onclick="Investments.openForm()">+ Add Investment</button>
+          </div>
+        </div>
+        <div class="section-body">
+          <div class="filter-bar"><div class="search-wrap"><span class="search-icon">🔍</span><input type="text" id="inv-search" placeholder="Search investor, method, notes..."></div></div>
+          <div class="table-wrap"><table>
+            <thead><tr>
+              <th data-sort="inv" data-key="investorName">Investor Name <span class="sort-icon">↕</span></th>
+              <th data-sort="inv" data-key="amount">Amount <span class="sort-icon">↕</span></th>
+              <th data-sort="inv" data-key="date">Date <span class="sort-icon">↕</span></th>
+              <th data-sort="inv" data-key="method">Method <span class="sort-icon">↕</span></th>
+              <th>Notes</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="inv-tableBody"><tr><td colspan="6"><div class="empty-state"><div class="empty-icon">💼</div><p>No investments yet.</p></div></td></tr></tbody>
+          </table></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- =============================== EXPENSES PAGE =============================== -->
+  <div class="page" id="page-expenses">
+    <header class="topbar">
+      <button class="hamburger">☰</button>
+      <div><div class="topbar-title">Business Expenses</div><div class="topbar-subtitle">Track employee spending & receipts</div></div>
+      <div class="topbar-actions">
+        <button class="btn btn-secondary btn-sm" onclick="SheetsSync.syncAll()">🔄 Sync Sheets</button>
+        <button class="btn btn-export btn-sm" onclick="Exporter.exportExpenses()">⬇️ Export CSV</button>
+        <button class="btn btn-primary btn-sm" onclick="Expenses.openForm()">+ Add Expense</button>
+      </div>
+    </header>
+    <main class="page-content">
+      <div class="section-card">
+        <div class="section-header">
+          <div><h2>Expense Records</h2><p><span id="exp-totalCount">0 records</span> &nbsp;·&nbsp; Total: <strong id="exp-totalAmount">৳0.00</strong></p></div>
+          <div class="section-actions">
+            <button class="btn btn-export btn-sm" onclick="Exporter.exportExpenses()">⬇️ Export CSV</button>
+            <button class="btn btn-primary btn-sm" onclick="Expenses.openForm()">+ Add Expense</button>
+          </div>
+        </div>
+        <div class="section-body">
+          <div class="filter-bar"><div class="search-wrap"><span class="search-icon">🔍</span><input type="text" id="exp-search" placeholder="Search employee, reason..."></div></div>
+          <div class="table-wrap"><table>
+            <thead><tr>
+              <th data-sort="exp" data-key="employeeName">Employee <span class="sort-icon">↕</span></th>
+              <th data-sort="exp" data-key="amount">Amount <span class="sort-icon">↕</span></th>
+              <th data-sort="exp" data-key="date">Date <span class="sort-icon">↕</span></th>
+              <th data-sort="exp" data-key="reason">Reason <span class="sort-icon">↕</span></th>
+              <th>Attachment</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="exp-tableBody"><tr><td colspan="6"><div class="empty-state"><div class="empty-icon">🧾</div><p>No expenses yet.</p></div></td></tr></tbody>
+          </table></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- =============================== PRODUCTS PAGE =============================== -->
+  <div class="page" id="page-products">
+    <header class="topbar">
+      <button class="hamburger">☰</button>
+      <div><div class="topbar-title">Product Expenses</div><div class="topbar-subtitle">Track materials & production costs</div></div>
+      <div class="topbar-actions">
+        <button class="btn btn-secondary btn-sm" onclick="SheetsSync.syncAll()">🔄 Sync Sheets</button>
+        <button class="btn btn-export btn-sm" onclick="Exporter.exportProducts()">⬇️ Export CSV</button>
+        <button class="btn btn-primary btn-sm" onclick="Products.openForm()">+ Add Product Cost</button>
+      </div>
+    </header>
+    <main class="page-content">
+      <div class="section-card" style="margin-bottom:16px">
+        <div class="section-header"><div><h2>Cost Per Product</h2><p>Total spend grouped by product</p></div></div>
+        <div class="section-body"><div id="productSummary"><p style="font-size:13px;color:var(--text-muted)">Product totals will appear here once data is added.</p></div></div>
+      </div>
+      <div class="section-card">
+        <div class="section-header">
+          <div><h2>Product Expense Records</h2><p><span id="prod-totalCount">0 records</span> &nbsp;·&nbsp; Total: <strong id="prod-totalAmount">৳0.00</strong></p></div>
+          <div class="section-actions">
+            <button class="btn btn-export btn-sm" onclick="Exporter.exportProducts()">⬇️ Export CSV</button>
+            <button class="btn btn-primary btn-sm" onclick="Products.openForm()">+ Add Product Cost</button>
+          </div>
+        </div>
+        <div class="section-body">
+          <div class="filter-bar"><div class="search-wrap"><span class="search-icon">🔍</span><input type="text" id="prod-search" placeholder="Search product, item, supplier..."></div></div>
+          <div class="table-wrap"><table>
+            <thead><tr>
+              <th data-sort="prod" data-key="productName">Product <span class="sort-icon">↕</span></th>
+              <th data-sort="prod" data-key="itemName">Item / Material <span class="sort-icon">↕</span></th>
+              <th data-sort="prod" data-key="supplier">Supplier <span class="sort-icon">↕</span></th>
+              <th data-sort="prod" data-key="quantity">Qty <span class="sort-icon">↕</span></th>
+              <th data-sort="prod" data-key="cost">Cost <span class="sort-icon">↕</span></th>
+              <th data-sort="prod" data-key="date">Date <span class="sort-icon">↕</span></th>
+              <th>Actions</th>
+            </tr></thead>
+            <tbody id="prod-tableBody"><tr><td colspan="7"><div class="empty-state"><div class="empty-icon">📦</div><p>No product expenses yet.</p></div></td></tr></tbody>
+          </table></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- =============================== MARKETING PAGE =============================== -->
+  <div class="page" id="page-marketing">
+    <header class="topbar">
+      <button class="hamburger">☰</button>
+      <div><div class="topbar-title">Marketing & Ads</div><div class="topbar-subtitle">Track advertising & campaign spending</div></div>
+      <div class="topbar-actions">
+        <button class="btn btn-secondary btn-sm" onclick="SheetsSync.syncAll()">🔄 Sync Sheets</button>
+        <button class="btn btn-export btn-sm" onclick="Exporter.exportMarketing()">⬇️ Export CSV</button>
+        <button class="btn btn-primary btn-sm" onclick="Marketing.openForm()">+ Add Campaign</button>
+      </div>
+    </header>
+    <main class="page-content">
+      <div class="section-card" style="margin-bottom:16px">
+        <div class="section-header"><div><h2>Spend by Platform</h2><p>Total marketing spend grouped by platform</p></div></div>
+        <div class="section-body"><div id="platformSummary"><p style="font-size:13px;color:var(--text-muted)">Platform spending will appear here.</p></div></div>
+      </div>
+      <div class="section-card">
+        <div class="section-header">
+          <div><h2>Marketing Records</h2><p><span id="mkt-totalCount">0 records</span> &nbsp;·&nbsp; Total: <strong id="mkt-totalAmount">৳0.00</strong></p></div>
+          <div class="section-actions">
+            <button class="btn btn-export btn-sm" onclick="Exporter.exportMarketing()">⬇️ Export CSV</button>
+            <button class="btn btn-primary btn-sm" onclick="Marketing.openForm()">+ Add Campaign</button>
+          </div>
+        </div>
+        <div class="section-body">
+          <div class="filter-bar"><div class="search-wrap"><span class="search-icon">🔍</span><input type="text" id="mkt-search" placeholder="Search platform, campaign, transaction ID..."></div></div>
+          <div class="table-wrap"><table>
+            <thead><tr>
+              <th data-sort="mkt" data-key="platform">Platform <span class="sort-icon">↕</span></th>
+              <th data-sort="mkt" data-key="campaignName">Campaign <span class="sort-icon">↕</span></th>
+              <th data-sort="mkt" data-key="amount">Amount <span class="sort-icon">↕</span></th>
+              <th data-sort="mkt" data-key="date">Date <span class="sort-icon">↕</span></th>
+              <th>Transaction ID</th><th>Notes</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="mkt-tableBody"><tr><td colspan="7"><div class="empty-state"><div class="empty-icon">📣</div><p>No marketing records yet.</p></div></td></tr></tbody>
+          </table></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- =============================== REPORTS PAGE =============================== -->
+  <div class="page" id="page-reports">
+    <header class="topbar">
+      <button class="hamburger">☰</button>
+      <div><div class="topbar-title">Reports & Export</div><div class="topbar-subtitle">Download your financial data</div></div>
+    </header>
+    <main class="page-content">
+      <div class="section-card">
+        <div class="section-header"><div><h2>Export Data as CSV</h2><p>Download individual sections or all data at once</p></div></div>
+        <div class="section-body">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+            <div style="border:1px solid var(--border);border-radius:var(--radius-sm);padding:20px"><div style="font-size:28px;margin-bottom:8px">💼</div><div style="font-weight:600;margin-bottom:4px">Investments</div><div style="font-size:13px;color:var(--text-muted);margin-bottom:14px">All investor contributions</div><button class="btn btn-export" onclick="Exporter.exportInvestments()">⬇️ Investments CSV</button></div>
+            <div style="border:1px solid var(--border);border-radius:var(--radius-sm);padding:20px"><div style="font-size:28px;margin-bottom:8px">🧾</div><div style="font-weight:600;margin-bottom:4px">Business Expenses</div><div style="font-size:13px;color:var(--text-muted);margin-bottom:14px">Employee spending records</div><button class="btn btn-export" onclick="Exporter.exportExpenses()">⬇️ Expenses CSV</button></div>
+            <div style="border:1px solid var(--border);border-radius:var(--radius-sm);padding:20px"><div style="font-size:28px;margin-bottom:8px">📦</div><div style="font-weight:600;margin-bottom:4px">Product Expenses</div><div style="font-size:13px;color:var(--text-muted);margin-bottom:14px">Materials & production costs</div><button class="btn btn-export" onclick="Exporter.exportProducts()">⬇️ Product Costs CSV</button></div>
+            <div style="border:1px solid var(--border);border-radius:var(--radius-sm);padding:20px"><div style="font-size:28px;margin-bottom:8px">📣</div><div style="font-weight:600;margin-bottom:4px">Marketing & Ads</div><div style="font-size:13px;color:var(--text-muted);margin-bottom:14px">Advertising & campaigns</div><button class="btn btn-export" onclick="Exporter.exportMarketing()">⬇️ Marketing CSV</button></div>
+          </div>
+          <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--border-light)">
+            <div style="text-align:center;padding:24px;background:linear-gradient(135deg,var(--accent-light),#f3e8ff);border-radius:var(--radius);border:1px solid #c7d2fe">
+              <div style="font-size:36px;margin-bottom:10px">📥</div>
+              <h3 style="font-family:var(--font-display);font-size:18px;margin-bottom:6px">Export Everything</h3>
+              <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px">Download all sections in a single combined CSV file.</p>
+              <button class="btn btn-primary" style="font-size:15px;padding:12px 28px" onclick="Exporter.exportAll()">⬇️ Export All Data as CSV</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section-card">
+        <div class="section-header"><div><h2>Data Summary</h2><p>Record counts across all sections</p></div></div>
+        <div class="section-body"><div class="table-wrap"><table>
+          <thead><tr><th>Section</th><th>Records</th><th>Total Amount</th><th>Last Entry</th></tr></thead>
+          <tbody id="rep-summaryTable"></tbody>
+        </table></div></div>
+      </div>
+      <div class="section-card" style="border-color:var(--danger-light)">
+        <div class="section-header" style="background:var(--danger-light)"><div><h2 style="color:var(--danger)">⚠️ Danger Zone</h2><p>Permanently delete stored data. Cannot be undone.</p></div></div>
+        <div class="section-body"><div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn btn-danger btn-sm" onclick="clearSection('investments','Investments')">🗑️ Clear Investments</button>
+          <button class="btn btn-danger btn-sm" onclick="clearSection('expenses','Business Expenses')">🗑️ Clear Expenses</button>
+          <button class="btn btn-danger btn-sm" onclick="clearSection('products','Product Expenses')">🗑️ Clear Product Costs</button>
+          <button class="btn btn-danger btn-sm" onclick="clearSection('marketing','Marketing')">🗑️ Clear Marketing</button>
+          <button class="btn btn-danger" onclick="clearAll()">🗑️ Clear ALL Data</button>
+        </div></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- =============================== SETTINGS PAGE =============================== -->
+  <div class="page" id="page-settings">
+    <header class="topbar">
+      <button class="hamburger">☰</button>
+      <div><div class="topbar-title">Settings</div><div class="topbar-subtitle">Google Sheets Integration</div></div>
+      <div class="topbar-actions"><button class="btn btn-primary btn-sm" id="btnSyncNow" onclick="manualSync()">🔄 Sync Now</button></div>
+    </header>
+    <main class="page-content">
+      <div class="stats-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:20px">
+        <div class="stat-card" id="statusCard"><div class="card-header"><div><div class="card-label">Connection Status</div><div class="card-value" id="statusText" style="font-size:16px">Not Connected</div></div><div class="card-icon" id="statusIcon">🔌</div></div><div class="card-meta" id="statusMeta">Configure below</div></div>
+        <div class="stat-card"><div class="card-header"><div><div class="card-label">Last Synced</div><div class="card-value last-sync-time" id="lastSyncTime" style="font-size:14px">Never</div></div><div class="card-icon">🕐</div></div><div class="card-meta"><span class="sync-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#9ca3af;margin-right:4px"></span>Auto-sync status</div></div>
+        <div class="stat-card"><div class="card-header"><div><div class="card-label">Spreadsheet</div><div class="card-value" id="sheetName" style="font-size:14px">—</div></div><div class="card-icon">📊</div></div><div class="card-meta"><a href="#" id="sheetLink" target="_blank" style="color:var(--accent);font-size:12px">Open in Google Sheets →</a></div></div>
+      </div>
+      <div class="section-card" style="margin-bottom:20px">
+        <div class="section-header"><div><h2>📖 How to Connect Google Sheets</h2><p>Follow these steps — takes about 5 minutes, free forever</p></div></div>
+        <div class="section-body">
+          <div class="setup-step"><div class="step-num">1</div><div class="step-content"><h4>Create a Google Sheet</h4><p>Go to <a href="https://sheets.google.com" target="_blank">sheets.google.com</a> → create a new spreadsheet → name it <strong>"Vavh Finance"</strong>. Copy the Spreadsheet ID from the URL:<br><code style="background:var(--bg-primary);padding:2px 6px;border-radius:4px;font-size:12px">https://docs.google.com/spreadsheets/d/<strong>YOUR_ID_HERE</strong>/edit</code></p></div></div>
+          <div class="setup-step"><div class="step-num">2</div><div class="step-content"><h4>Enable Google Sheets API</h4><p>Go to <a href="https://console.cloud.google.com/" target="_blank">Google Cloud Console</a> → create a free project → <strong>APIs & Services → Enable APIs</strong> → search and enable <strong>"Google Sheets API"</strong>.</p></div></div>
+          <div class="setup-step"><div class="step-num">3</div><div class="step-content"><h4>Get OAuth 2.0 Access Token</h4><p>In Cloud Console → <strong>APIs & Services → Credentials</strong> → Create <strong>OAuth 2.0 Client ID</strong> (Web application) → Use <a href="https://developers.google.com/oauthplayground/" target="_blank">OAuth Playground</a> → authorize scope: <code>https://www.googleapis.com/auth/spreadsheets</code> → copy the <strong>Access Token</strong>.<br><em style="color:var(--warning);font-size:12px">⚠️ Tokens expire after ~1 hour. Refresh when sync fails.</em></p></div></div>
+          <div class="setup-step"><div class="step-num">4</div><div class="step-content"><h4>Paste credentials below & Test</h4><p>Enter your Spreadsheet ID and Access Token below, click <strong>Test Connection</strong>, then <strong>Save Settings</strong>.</p></div></div>
+        </div>
+      </div>
+      <div class="section-card" style="margin-bottom:20px">
+        <div class="section-header"><div><h2>🔑 API Credentials</h2><p>Saved only in this browser — never sent anywhere except Google's API</p></div></div>
+        <div class="section-body">
+          <div class="form-group"><label class="form-label">Spreadsheet ID <span class="required">*</span></label><input type="text" id="spreadsheetId" class="form-control" placeholder="e.g. 1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms"><div class="form-hint">Find this in your Google Sheet URL between /d/ and /edit</div></div>
+          <div class="form-group"><label class="form-label">OAuth 2.0 Access Token <span class="required">*</span></label><textarea id="accessToken" class="form-control" rows="3" placeholder="ya29.a0AfH6SMB..."></textarea><div class="form-hint">Get from <a href="https://developers.google.com/oauthplayground/" target="_blank" style="color:var(--accent)">OAuth 2.0 Playground</a> — scope: <code>https://www.googleapis.com/auth/spreadsheets</code></div></div>
+          <div class="token-status none" id="tokenStatus">🔌 Not tested yet</div>
+          <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+            <button class="btn btn-secondary" onclick="testConnection()">🧪 Test Connection</button>
+            <button class="btn btn-primary" onclick="saveCredentials()">💾 Save Settings</button>
+            <button class="btn btn-ghost" onclick="clearCredentials()">🗑️ Clear</button>
+          </div>
+        </div>
+      </div>
+      <div class="section-card" style="margin-bottom:20px">
+        <div class="section-header"><div><h2>⚙️ Sync Settings</h2><p>Control how and when data syncs</p></div></div>
+        <div class="section-body">
+          <div class="sync-toggle-row"><div class="toggle-info"><h4>Auto-Sync on Every Change</h4><p>Sync automatically on every add, edit, or delete</p></div><label class="toggle"><input type="checkbox" id="autoSyncToggle" onchange="toggleAutoSync(this)"><span class="toggle-slider"></span></label></div>
+          <div class="sync-toggle-row"><div class="toggle-info"><h4>Manual Sync</h4><p>Push all data now</p></div><button class="btn btn-primary btn-sm" onclick="manualSync()">🔄 Sync All Now</button></div>
+        </div>
+      </div>
+      <div class="section-card">
+        <div class="section-header"><div><h2>🔄 Sync Individual Sections</h2></div></div>
+        <div class="section-body"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+          <button class="btn btn-secondary" onclick="SheetsSync.syncInvestments().then(()=>Utils.toast('Investments synced!','success')).catch(e=>Utils.toast(e.message,'error'))">💼 Sync Investments</button>
+          <button class="btn btn-secondary" onclick="SheetsSync.syncExpenses().then(()=>Utils.toast('Expenses synced!','success')).catch(e=>Utils.toast(e.message,'error'))">🧾 Sync Expenses</button>
+          <button class="btn btn-secondary" onclick="SheetsSync.syncProducts().then(()=>Utils.toast('Products synced!','success')).catch(e=>Utils.toast(e.message,'error'))">📦 Sync Products</button>
+          <button class="btn btn-secondary" onclick="SheetsSync.syncMarketing().then(()=>Utils.toast('Marketing synced!','success')).catch(e=>Utils.toast(e.message,'error'))">📣 Sync Marketing</button>
+        </div></div>
+      </div>
+    </main>
+  </div>
+
+</div><!-- end main-content -->
+
+<!-- =============================== MODALS =============================== -->
+
+<!-- Investment Modal -->
+<div class="modal-overlay" id="investmentModal">
+  <div class="modal">
+    <div class="modal-header"><h3 id="inv-modalTitle">Add New Investment</h3><button class="modal-close" onclick="Utils.closeModal('investmentModal')">✕</button></div>
+    <div class="modal-body">
+      <form id="investmentForm" autocomplete="off">
+        <div class="form-group"><label class="form-label">Investor Name <span class="required">*</span></label><input type="text" name="investorName" class="form-control" placeholder="e.g. Rahim Uddin" required></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Amount (৳) <span class="required">*</span></label><input type="number" name="amount" class="form-control" placeholder="0.00" min="0" step="0.01" required></div>
+          <div class="form-group"><label class="form-label">Investment Date <span class="required">*</span></label><input type="date" name="date" class="form-control" required></div>
+        </div>
+        <div class="form-group"><label class="form-label">Payment Method</label><select name="method" class="form-control"><option value="Cash">Cash</option><option value="Bank">Bank Transfer</option><option value="Mobile Banking">Mobile Banking (bKash / Nagad)</option></select></div>
+        <div class="form-group"><label class="form-label">Notes</label><textarea name="notes" class="form-control" placeholder="Additional notes..."></textarea></div>
+        <div class="modal-footer"><button type="button" class="btn btn-secondary" onclick="Utils.closeModal('investmentModal')">Cancel</button><button type="submit" class="btn btn-primary">Save Investment</button></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Expense Modal -->
+<div class="modal-overlay" id="expenseModal">
+  <div class="modal">
+    <div class="modal-header"><h3 id="exp-modalTitle">Add Business Expense</h3><button class="modal-close" onclick="Utils.closeModal('expenseModal')">✕</button></div>
+    <div class="modal-body">
+      <form id="expenseForm" autocomplete="off">
+        <div class="form-group"><label class="form-label">Employee Name <span class="required">*</span></label><input type="text" name="employeeName" class="form-control" placeholder="e.g. Karim Hossain" required></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Amount (৳) <span class="required">*</span></label><input type="number" name="amount" class="form-control" placeholder="0.00" min="0" step="0.01" required></div>
+          <div class="form-group"><label class="form-label">Date <span class="required">*</span></label><input type="date" name="date" class="form-control" required></div>
+        </div>
+        <div class="form-group"><label class="form-label">Reason / Description <span class="required">*</span></label><textarea name="reason" class="form-control" placeholder="What was this expense for?" required></textarea></div>
+        <div class="form-group"><label class="form-label">Attachment (Receipt / Invoice)</label>
+          <div class="file-upload"><input type="file" id="attachmentInput" accept="image/*,.pdf"><div class="upload-icon">📎</div><p>Click to upload receipt or invoice</p><div class="filename" id="exp-fileName"></div></div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-secondary" onclick="Utils.closeModal('expenseModal')">Cancel</button><button type="submit" class="btn btn-primary">Save Expense</button></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Product Modal -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal">
+    <div class="modal-header"><h3 id="prod-modalTitle">Add Product Expense</h3><button class="modal-close" onclick="Utils.closeModal('productModal')">✕</button></div>
+    <div class="modal-body">
+      <form id="productForm" autocomplete="off">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Product Name <span class="required">*</span></label><input type="text" name="productName" class="form-control" placeholder="e.g. T-Shirt" required></div>
+          <div class="form-group"><label class="form-label">Item / Material <span class="required">*</span></label><input type="text" name="itemName" class="form-control" placeholder="e.g. Cotton fabric" required></div>
+        </div>
+        <div class="form-group"><label class="form-label">Dealer / Supplier</label><input type="text" name="supplier" class="form-control" placeholder="e.g. Dhaka Fabric House"></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Quantity</label><input type="number" name="quantity" class="form-control" placeholder="0" min="0" step="0.01"></div>
+          <div class="form-group"><label class="form-label">Total Cost (৳) <span class="required">*</span></label><input type="number" name="cost" class="form-control" placeholder="0.00" min="0" step="0.01" required></div>
+        </div>
+        <div class="form-group"><label class="form-label">Purchase Date <span class="required">*</span></label><input type="date" name="date" class="form-control" required></div>
+        <div class="modal-footer"><button type="button" class="btn btn-secondary" onclick="Utils.closeModal('productModal')">Cancel</button><button type="submit" class="btn btn-primary">Save Product Expense</button></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Marketing Modal -->
+<div class="modal-overlay" id="marketingModal">
+  <div class="modal">
+    <div class="modal-header"><h3 id="mkt-modalTitle">Add Marketing / Ad Cost</h3><button class="modal-close" onclick="Utils.closeModal('marketingModal')">✕</button></div>
+    <div class="modal-body">
+      <form id="marketingForm" autocomplete="off">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Platform <span class="required">*</span></label><select name="platform" class="form-control"><option value="Facebook">Facebook</option><option value="Instagram">Instagram</option><option value="Google">Google Ads</option><option value="TikTok">TikTok</option><option value="YouTube">YouTube</option><option value="Twitter">Twitter / X</option><option value="LinkedIn">LinkedIn</option><option value="Other">Other</option></select></div>
+          <div class="form-group"><label class="form-label">Amount Spent (৳) <span class="required">*</span></label><input type="number" name="amount" class="form-control" placeholder="0.00" min="0" step="0.01" required></div>
+        </div>
+        <div class="form-group"><label class="form-label">Campaign Name</label><input type="text" name="campaignName" class="form-control" placeholder="e.g. Summer Sale 2025"></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Date <span class="required">*</span></label><input type="date" name="date" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Transaction ID</label><input type="text" name="transactionId" class="form-control" placeholder="e.g. TXN-123456"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Notes</label><textarea name="notes" class="form-control" placeholder="Target audience, results, remarks..."></textarea></div>
+        <div class="modal-footer"><button type="button" class="btn btn-secondary" onclick="Utils.closeModal('marketingModal')">Cancel</button><button type="submit" class="btn btn-primary">Save Campaign</button></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container"></div>
+
+<script>
+// ============================= UTILS =============================
+const Utils = {
+  formatCurrency(n){const v=parseFloat(n)||0;return'৳'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})},
+  formatDate(d){if(!d)return'—';return new Date(d).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'})},
+  uid(){return Date.now().toString(36)+Math.random().toString(36).substr(2)},
+  today(){return new Date().toISOString().split('T')[0]},
+  lsGet(k){try{const r=localStorage.getItem(k);return r?JSON.parse(r):[]}catch{return[]}},
+  lsSet(k,d){try{localStorage.setItem(k,JSON.stringify(d));return true}catch{return false}},
+  esc(s){const d=document.createElement('div');d.textContent=String(s||'');return d.innerHTML},
+  truncate(s,l=30){const t=String(s||'');return t.length>l?t.slice(0,l)+'…':t},
+  sumBy(arr,k){return arr.reduce((a,i)=>a+(parseFloat(i[k])||0),0)},
+  platformBadge(p){return({'Facebook':'badge-blue','Google':'badge-red','TikTok':'badge-gray','YouTube':'badge-red','Instagram':'badge-purple','Twitter':'badge-cyan','LinkedIn':'badge-blue'})[p]||'badge-gray'},
+  paymentBadge(m){return({'Cash':'badge-green','Bank':'badge-blue','Mobile Banking':'badge-purple'})[m]||'badge-gray'},
+  toast(msg,type='info'){
+    let c=document.querySelector('.toast-container');
+    const icons={success:'✅',error:'❌',info:'ℹ️'};
+    const t=document.createElement('div');
+    t.className=`toast ${type}`;
+    t.innerHTML=`<span>${icons[type]||'ℹ️'}</span><span>${Utils.esc(msg)}</span>`;
+    c.appendChild(t);
+    setTimeout(()=>{t.classList.add('removing');setTimeout(()=>t.remove(),250)},3000);
+  },
+  sortTable(data,key,dir){
+    return[...data].sort((a,b)=>{
+      let va=a[key],vb=b[key];
+      if(!isNaN(parseFloat(va))&&!isNaN(parseFloat(vb))){va=parseFloat(va);vb=parseFloat(vb)}
+      else{va=String(va||'').toLowerCase();vb=String(vb||'').toLowerCase()}
+      if(va<vb)return dir==='asc'?-1:1;
+      if(va>vb)return dir==='asc'?1:-1;
+      return 0;
+    });
+  },
+  confirmDelete(n){return confirm(`Are you sure you want to delete "${n}"? This cannot be undone.`)},
+  openModal(id){const e=document.getElementById(id);if(e){e.classList.add('open');document.body.style.overflow='hidden'}},
+  closeModal(id){const e=document.getElementById(id);if(e){e.classList.remove('open');document.body.style.overflow=''}}
+};
+
+// ============================= NAVIGATION =============================
+function navigate(page) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const pg=document.getElementById('page-'+page);
+  if(pg)pg.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>{if(n.dataset.page===page)n.classList.add('active')});
+  // Re-animate
+  const content=pg?.querySelector('.page-content');
+  if(content){content.querySelectorAll(':scope > *').forEach(el=>{el.style.animation='none';el.offsetHeight;el.style.animation=''});}
+  // Refresh page content
+  if(page==='dashboard')Dashboard.init();
+  else if(page==='investments')Investments.render();
+  else if(page==='expenses')Expenses.render();
+  else if(page==='products')Products.render();
+  else if(page==='marketing')Marketing.render();
+  else if(page==='reports')renderReports();
+  else if(page==='settings')loadSettings();
+  // Close sidebar on mobile
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('open');
+}
+
+// Sidebar nav clicks
+document.querySelectorAll('.nav-item[data-page]').forEach(btn=>{
+  btn.addEventListener('click',()=>navigate(btn.dataset.page));
+});
+
+// Hamburger
+document.getElementById('hamburger').addEventListener('click',()=>{
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('open');
+});
+document.querySelectorAll('.hamburger').forEach(h=>h.addEventListener('click',()=>{
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('open');
+}));
+document.getElementById('sidebarOverlay').addEventListener('click',()=>{
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('open');
+});
+
+// ============================= EXPORTER =============================
+const Exporter = {
+  toCSV(data,cols){
+    if(!data||data.length===0)return'';
+    const h=cols.map(c=>`"${c.label}"`).join(',');
+    const rows=data.map(r=>cols.map(c=>{let v=r[c.key]!==undefined?r[c.key]:'';v=String(v).replace(/"/g,'""');return`"${v}"`}).join(','));
+    return[h,...rows].join('\r\n');
+  },
+  download(csv,filename){
+    if(!csv){Utils.toast('No data to export.','error');return}
+    const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download=filename||'export.csv';a.style.display='none';
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url),100);
+    Utils.toast(`Exported ${filename}`,'success');
+  },
+  exportInvestments(){this.download(this.toCSV(Utils.lsGet('investments'),[{key:'investorName',label:'Investor Name'},{key:'amount',label:'Amount'},{key:'date',label:'Date'},{key:'method',label:'Payment Method'},{key:'notes',label:'Notes'}]),'investments.csv')},
+  exportExpenses(){this.download(this.toCSV(Utils.lsGet('expenses'),[{key:'employeeName',label:'Employee Name'},{key:'amount',label:'Amount'},{key:'date',label:'Date'},{key:'reason',label:'Reason'},{key:'attachment',label:'Attachment'}]),'business_expenses.csv')},
+  exportProducts(){this.download(this.toCSV(Utils.lsGet('products'),[{key:'productName',label:'Product Name'},{key:'itemName',label:'Item/Material'},{key:'supplier',label:'Supplier'},{key:'quantity',label:'Quantity'},{key:'cost',label:'Cost'},{key:'date',label:'Date'}]),'product_expenses.csv')},
+  exportMarketing(){this.download(this.toCSV(Utils.lsGet('marketing'),[{key:'platform',label:'Platform'},{key:'campaignName',label:'Campaign'},{key:'amount',label:'Amount'},{key:'date',label:'Date'},{key:'transactionId',label:'Transaction ID'},{key:'notes',label:'Notes'}]),'marketing_costs.csv')},
+  exportAll(){
+    const inv=Utils.lsGet('investments'),exp=Utils.lsGet('expenses'),prod=Utils.lsGet('products'),mkt=Utils.lsGet('marketing');
+    let csv='=== INVESTMENTS ===\r\n';
+    csv+=this.toCSV(inv,[{key:'investorName',label:'Investor Name'},{key:'amount',label:'Amount'},{key:'date',label:'Date'},{key:'method',label:'Payment Method'},{key:'notes',label:'Notes'}])||'"No data"';
+    csv+='\r\n\r\n=== BUSINESS EXPENSES ===\r\n';
+    csv+=this.toCSV(exp,[{key:'employeeName',label:'Employee Name'},{key:'amount',label:'Amount'},{key:'date',label:'Date'},{key:'reason',label:'Reason'},{key:'attachment',label:'Attachment'}])||'"No data"';
+    csv+='\r\n\r\n=== PRODUCT EXPENSES ===\r\n';
+    csv+=this.toCSV(prod,[{key:'productName',label:'Product Name'},{key:'itemName',label:'Item/Material'},{key:'supplier',label:'Supplier'},{key:'quantity',label:'Quantity'},{key:'cost',label:'Cost'},{key:'date',label:'Date'}])||'"No data"';
+    csv+='\r\n\r\n=== MARKETING & AD COSTS ===\r\n';
+    csv+=this.toCSV(mkt,[{key:'platform',label:'Platform'},{key:'campaignName',label:'Campaign'},{key:'amount',label:'Amount'},{key:'date',label:'Date'},{key:'transactionId',label:'Transaction ID'},{key:'notes',label:'Notes'}])||'"No data"';
+    this.download(csv,'vavh_finance_full_export.csv');
+  }
+};
+
+// ============================= SHEETS SYNC =============================
+const SheetsSync = {
+  KEY:'vavh_sheets_settings',
+  getSettings(){try{const r=localStorage.getItem(this.KEY);return r?JSON.parse(r):{}}catch{return{}}},
+  saveSettings(s){localStorage.setItem(this.KEY,JSON.stringify(s))},
+  isConfigured(){const s=this.getSettings();return!!(s.spreadsheetId&&s.accessToken)},
+  getAuth(){const s=this.getSettings();return{spreadsheetId:s.spreadsheetId,token:s.accessToken}},
+  async apiRequest(method,path,body=null){
+    const{token}=this.getAuth();
+    if(!token)throw new Error('No access token. Go to Settings.');
+    const opts={method,headers:{'Authorization':`Bearer ${token}`,'Content-Type':'application/json'}};
+    if(body)opts.body=JSON.stringify(body);
+    const res=await fetch(`https://sheets.googleapis.com/v4/spreadsheets${path}`,opts);
+    const data=await res.json();
+    if(!res.ok){if(res.status===401)throw new Error('Token expired. Please refresh in Settings.');throw new Error(data?.error?.message||`API error ${res.status}`);}
+    return data;
+  },
+  async ensureSheet(title){
+    const{spreadsheetId}=this.getAuth();
+    const info=await this.apiRequest('GET',`/${spreadsheetId}`);
+    const ex=info.sheets?.find(s=>s.properties.title===title);
+    if(ex)return ex.properties.sheetId;
+    const res=await this.apiRequest('POST',`/${spreadsheetId}:batchUpdate`,{requests:[{addSheet:{properties:{title}}}]});
+    return res.replies[0].addSheet.properties.sheetId;
+  },
+  async writeSheet(title,headers,rows){
+    const{spreadsheetId}=this.getAuth();
+    await this.ensureSheet(title);
+    await this.apiRequest('PUT',`/${spreadsheetId}/values/${encodeURIComponent(title+'!A1')}?valueInputOption=USER_ENTERED`,{values:[headers,...rows]});
+    const sheetId=await this.ensureSheet(title);
+    await this.apiRequest('POST',`/${spreadsheetId}:batchUpdate`,{requests:[{repeatCell:{range:{sheetId,startRowIndex:0,endRowIndex:1},cell:{userEnteredFormat:{backgroundColor:{red:0.357,green:0.416,blue:0.961},textFormat:{foregroundColor:{red:1,green:1,blue:1},bold:true}}},fields:'userEnteredFormat(backgroundColor,textFormat)'}}]}).catch(()=>{});
+  },
+  async syncInvestments(){const d=Utils.lsGet('investments');await this.writeSheet('Investments',['Investor Name','Amount (৳)','Date','Payment Method','Notes'],d.map(r=>[r.investorName,r.amount,r.date,r.method,r.notes||'']))},
+  async syncExpenses(){const d=Utils.lsGet('expenses');await this.writeSheet('Business Expenses',['Employee Name','Amount (৳)','Date','Reason','Attachment'],d.map(r=>[r.employeeName,r.amount,r.date,r.reason,r.attachment||'']))},
+  async syncProducts(){const d=Utils.lsGet('products');await this.writeSheet('Product Expenses',['Product Name','Item/Material','Supplier','Quantity','Cost (৳)','Purchase Date'],d.map(r=>[r.productName,r.itemName,r.supplier||'',r.quantity,r.cost,r.date]))},
+  async syncMarketing(){const d=Utils.lsGet('marketing');await this.writeSheet('Marketing & Ads',['Platform','Campaign','Amount (৳)','Date','Transaction ID','Notes'],d.map(r=>[r.platform,r.campaignName||'',r.amount,r.date,r.transactionId||'',r.notes||'']))},
+  async syncSummary(){
+    const inv=Utils.lsGet('investments'),exp=Utils.lsGet('expenses'),prod=Utils.lsGet('products'),mkt=Utils.lsGet('marketing');
+    const tI=Utils.sumBy(inv,'amount'),tE=Utils.sumBy(exp,'amount'),tP=Utils.sumBy(prod,'cost'),tM=Utils.sumBy(mkt,'amount');
+    await this.writeSheet('Summary',['Category','Records','Total (৳)'],[['Total Investment',inv.length,tI],['Business Expenses',exp.length,tE],['Product Expenses',prod.length,tP],['Marketing & Ads',mkt.length,tM],['','',''],['Current Balance','',tI-tE-tP-tM],['Last Synced','',new Date().toLocaleString()]]);
+  },
+  async syncAll(showToast=true){
+    if(!this.isConfigured()){Utils.toast('Google Sheets not configured. Go to Settings.','error');return false;}
+    if(showToast)Utils.toast('Syncing to Google Sheets…','info');
+    try{
+      await this.syncInvestments();await this.syncExpenses();await this.syncProducts();await this.syncMarketing();await this.syncSummary();
+      const s=this.getSettings();s.lastSync=new Date().toISOString();this.saveSettings(s);
+      if(showToast)Utils.toast('✅ Synced to Google Sheets!','success');
+      this.updateSyncUI();return true;
+    }catch(err){Utils.toast('Sync failed: '+err.message,'error');return false;}
+  },
+  async autoSync(section){
+    if(!this.isConfigured())return;
+    const s=this.getSettings();if(!s.autoSync)return;
+    try{
+      if(section==='investments')await this.syncInvestments();
+      else if(section==='expenses')await this.syncExpenses();
+      else if(section==='products')await this.syncProducts();
+      else if(section==='marketing')await this.syncMarketing();
+      await this.syncSummary();
+      const cfg=this.getSettings();cfg.lastSync=new Date().toISOString();this.saveSettings(cfg);
+      Utils.toast('Synced ✓','success');this.updateSyncUI();
+    }catch(err){Utils.toast('Auto-sync failed: '+err.message,'error');}
+  },
+  updateSyncUI(){
+    const s=this.getSettings();
+    document.querySelectorAll('.last-sync-time').forEach(el=>{el.textContent=s.lastSync?'Last: '+new Date(s.lastSync).toLocaleTimeString():'Never'});
+    document.querySelectorAll('.sync-status-dot').forEach(d=>{d.style.background=s.lastSync?'#22c55e':'#9ca3af'});
+  },
+  async testConnection(){const{spreadsheetId}=this.getAuth();if(!spreadsheetId)throw new Error('No Spreadsheet ID.');const i=await this.apiRequest('GET',`/${spreadsheetId}?fields=properties.title`);return i.properties?.title||'Untitled'}
+};
+
+// ============================= DASHBOARD =============================
+const Dashboard = {
+  init(){
+    const inv=Utils.lsGet('investments'),exp=Utils.lsGet('expenses'),prod=Utils.lsGet('products'),mkt=Utils.lsGet('marketing');
+    const tI=Utils.sumBy(inv,'amount'),tE=Utils.sumBy(exp,'amount'),tP=Utils.sumBy(prod,'cost'),tM=Utils.sumBy(mkt,'amount');
+    const bal=tI-tE-tP-tM;
+    ['stat-investment','stat-expenses','stat-products','stat-marketing','stat-balance'].forEach((id,i)=>{
+      const el=document.getElementById(id);
+      if(el)el.textContent=Utils.formatCurrency([tI,tE,tP,tM,bal][i]);
+    });
+    const bc=document.getElementById('balance-card');
+    if(bc){const ch=bc.querySelector('.card-change');if(ch){ch.textContent=bal>=0?'↑ Positive':'↓ Negative';ch.className='card-change '+(bal>=0?'positive':'negative');}}
+    // Recent
+    const all=[
+      ...inv.map(i=>({type:'investment',name:i.investorName,amount:parseFloat(i.amount)||0,date:i.date,icon:'💼',label:'Investment'})),
+      ...exp.map(e=>({type:'expense',name:e.employeeName,amount:parseFloat(e.amount)||0,date:e.date,icon:'🧾',label:Utils.truncate(e.reason||'Expense',20)})),
+      ...prod.map(p=>({type:'product',name:p.productName,amount:parseFloat(p.cost)||0,date:p.date,icon:'📦',label:Utils.truncate(p.itemName||'Product',20)})),
+      ...mkt.map(m=>({type:'marketing',name:m.platform,amount:parseFloat(m.amount)||0,date:m.date,icon:'📣',label:Utils.truncate(m.campaignName||'Campaign',20)}))
+    ].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,10);
+    const rl=document.getElementById('recentList');
+    if(rl)rl.innerHTML=all.length===0?'<div class="empty-state"><div class="empty-icon">📭</div><p>No transactions yet.</p></div>':all.map(tx=>`<li class="recent-item"><div class="tx-icon">${tx.icon}</div><div class="tx-info"><div class="tx-name">${Utils.esc(tx.name)}</div><div class="tx-meta">${Utils.esc(tx.label)} · ${Utils.formatDate(tx.date)}</div></div><div class="tx-amount ${tx.type==='investment'?'income':'expense'}">${tx.type==='investment'?'+':'-'}${Utils.formatCurrency(tx.amount)}</div></li>`).join('');
+    // Breakdown
+    const total=tE+tP+tM||1;
+    const sb=document.getElementById('spendBreakdown');
+    if(sb)sb.innerHTML=[{l:'Business Expenses',v:tE,c:'#ef4444'},{l:'Product Expenses',v:tP,c:'#f59e0b'},{l:'Marketing & Ads',v:tM,c:'#06b6d4'}].map(b=>`<div class="progress-wrap"><div class="progress-label"><span>${b.l}</span><span>${Utils.formatCurrency(b.v)} (${(b.v/total*100).toFixed(1)}%)</span></div><div class="progress-bar"><div class="progress-fill" style="width:${Math.min(b.v/total*100,100)}%;background:${b.c}"></div></div></div>`).join('');
+  }
+};
+
+// ============================= INVESTMENTS =============================
+const Investments = {
+  KEY:'investments',sortKey:'date',sortDir:'desc',search:'',editId:null,
+  getData(){return Utils.lsGet(this.KEY)},
+  saveData(d){Utils.lsSet(this.KEY,d)},
+  openForm(record=null){
+    this.editId=record?record.id:null;
+    const form=document.getElementById('investmentForm');
+    document.getElementById('inv-modalTitle').textContent=record?'Edit Investment':'Add New Investment';
+    if(record){form.investorName.value=record.investorName||'';form.amount.value=record.amount||'';form.date.value=record.date||'';form.method.value=record.method||'Cash';form.notes.value=record.notes||'';}
+    else{form.reset();form.date.value=Utils.today();}
+    Utils.openModal('investmentModal');form.investorName.focus();
+  },
+  saveRecord(){
+    const form=document.getElementById('investmentForm');
+    const rec={id:this.editId||Utils.uid(),investorName:form.investorName.value.trim(),amount:parseFloat(form.amount.value)||0,date:form.date.value,method:form.method.value,notes:form.notes.value.trim()};
+    if(!rec.investorName||!rec.amount||!rec.date){Utils.toast('Please fill in all required fields.','error');return;}
+    let data=this.getData();
+    if(this.editId){data=data.map(d=>d.id===this.editId?rec:d);Utils.toast('Investment updated!','success');}
+    else{data.push(rec);Utils.toast('Investment added!','success');}
+    this.saveData(data);Utils.closeModal('investmentModal');this.render();SheetsSync.autoSync('investments');
+  },
+  deleteRecord(id){
+    const data=this.getData(),item=data.find(d=>d.id===id);
+    if(!item||!Utils.confirmDelete(item.investorName))return;
+    this.saveData(data.filter(d=>d.id!==id));Utils.toast('Deleted.','info');this.render();SheetsSync.autoSync('investments');
+  },
+  render(){
+    const all=this.getData(),total=Utils.sumBy(all,'amount');
+    document.getElementById('inv-totalCount').textContent=all.length+' records';
+    document.getElementById('inv-totalAmount').textContent=Utils.formatCurrency(total);
+    let data=all;
+    const s=document.getElementById('inv-search')?.value.toLowerCase()||'';
+    if(s)data=data.filter(d=>d.investorName?.toLowerCase().includes(s)||d.method?.toLowerCase().includes(s)||d.notes?.toLowerCase().includes(s));
+    data=Utils.sortTable(data,this.sortKey,this.sortDir);
+    const tbody=document.getElementById('inv-tableBody');
+    tbody.innerHTML=data.length===0?'<tr><td colspan="6"><div class="empty-state"><div class="empty-icon">💼</div><p>No investments found.</p></div></td></tr>':data.map(d=>`<tr><td><span class="fw-600">${Utils.esc(d.investorName)}</span></td><td><span class="currency color-success">${Utils.formatCurrency(d.amount)}</span></td><td class="td-muted">${Utils.formatDate(d.date)}</td><td><span class="badge ${Utils.paymentBadge(d.method)}">${Utils.esc(d.method)}</span></td><td class="td-muted">${Utils.esc(Utils.truncate(d.notes||'—',40))}</td><td><div class="td-actions"><button class="btn btn-sm btn-secondary btn-icon" onclick='Investments.openForm(${JSON.stringify(d).replace(/'/g,"\\'")})'title="Edit">✏️</button><button class="btn btn-sm btn-danger btn-icon" onclick="Investments.deleteRecord('${d.id}')"title="Delete">🗑️</button></div></td></tr>`).join('');
+  }
+};
+document.getElementById('investmentForm').addEventListener('submit',e=>{e.preventDefault();Investments.saveRecord()});
+document.getElementById('inv-search').addEventListener('input',()=>Investments.render());
+document.querySelectorAll('th[data-sort="inv"]').forEach(th=>th.addEventListener('click',()=>{
+  const k=th.dataset.key;Investments.sortDir=Investments.sortKey===k&&Investments.sortDir==='asc'?'desc':'asc';Investments.sortKey=k;Investments.render();
+}));
+
+// ============================= EXPENSES =============================
+const Expenses = {
+  KEY:'expenses',sortKey:'date',sortDir:'desc',editId:null,pendingFile:null,
+  getData(){return Utils.lsGet(this.KEY)},
+  saveData(d){Utils.lsSet(this.KEY,d)},
+  openForm(record=null){
+    this.editId=record?record.id:null;this.pendingFile=null;
+    const form=document.getElementById('expenseForm');
+    document.getElementById('exp-modalTitle').textContent=record?'Edit Expense':'Add Business Expense';
+    document.getElementById('exp-fileName').textContent='';
+    if(record){form.employeeName.value=record.employeeName||'';form.amount.value=record.amount||'';form.date.value=record.date||'';form.reason.value=record.reason||'';this.pendingFile=record.attachment||null;if(record.attachment)document.getElementById('exp-fileName').textContent='📎 '+record.attachment;}
+    else{form.reset();form.date.value=Utils.today();}
+    Utils.openModal('expenseModal');form.employeeName.focus();
+  },
+  saveRecord(){
+    const form=document.getElementById('expenseForm');
+    const rec={id:this.editId||Utils.uid(),employeeName:form.employeeName.value.trim(),amount:parseFloat(form.amount.value)||0,date:form.date.value,reason:form.reason.value.trim(),attachment:this.pendingFile||''};
+    if(!rec.employeeName||!rec.amount||!rec.date){Utils.toast('Please fill in all required fields.','error');return;}
+    let data=this.getData();
+    if(this.editId){data=data.map(d=>d.id===this.editId?rec:d);Utils.toast('Expense updated!','success');}
+    else{data.push(rec);Utils.toast('Expense added!','success');}
+    this.saveData(data);Utils.closeModal('expenseModal');this.render();SheetsSync.autoSync('expenses');
+  },
+  deleteRecord(id){
+    const data=this.getData(),item=data.find(d=>d.id===id);
+    if(!item||!Utils.confirmDelete(item.employeeName))return;
+    this.saveData(data.filter(d=>d.id!==id));Utils.toast('Deleted.','info');this.render();SheetsSync.autoSync('expenses');
+  },
+  render(){
+    const all=this.getData(),total=Utils.sumBy(all,'amount');
+    document.getElementById('exp-totalCount').textContent=all.length+' records';
+    document.getElementById('exp-totalAmount').textContent=Utils.formatCurrency(total);
+    let data=all;
+    const s=document.getElementById('exp-search')?.value.toLowerCase()||'';
+    if(s)data=data.filter(d=>d.employeeName?.toLowerCase().includes(s)||d.reason?.toLowerCase().includes(s));
+    data=Utils.sortTable(data,this.sortKey,this.sortDir);
+    const tbody=document.getElementById('exp-tableBody');
+    tbody.innerHTML=data.length===0?'<tr><td colspan="6"><div class="empty-state"><div class="empty-icon">🧾</div><p>No expenses found.</p></div></td></tr>':data.map(d=>`<tr><td><span class="fw-600">${Utils.esc(d.employeeName)}</span></td><td><span class="currency color-danger">${Utils.formatCurrency(d.amount)}</span></td><td class="td-muted">${Utils.formatDate(d.date)}</td><td>${Utils.esc(Utils.truncate(d.reason||'—',40))}</td><td>${d.attachment?`<span class="badge badge-blue">📎 ${Utils.esc(Utils.truncate(d.attachment,20))}</span>`:'<span class="td-muted">—</span>'}</td><td><div class="td-actions"><button class="btn btn-sm btn-secondary btn-icon" onclick='Expenses.openForm(${JSON.stringify(d).replace(/'/g,"\\'")})'title="Edit">✏️</button><button class="btn btn-sm btn-danger btn-icon" onclick="Expenses.deleteRecord('${d.id}')"title="Delete">🗑️</button></div></td></tr>`).join('');
+  }
+};
+document.getElementById('expenseForm').addEventListener('submit',e=>{e.preventDefault();Expenses.saveRecord()});
+document.getElementById('exp-search').addEventListener('input',()=>Expenses.render());
+document.getElementById('attachmentInput').addEventListener('change',e=>{
+  const f=e.target.files[0];const el=document.getElementById('exp-fileName');
+  if(f){Expenses.pendingFile=f.name;if(el)el.textContent='📎 '+f.name;}
+  else{Expenses.pendingFile=null;if(el)el.textContent='';}
+});
+document.querySelectorAll('th[data-sort="exp"]').forEach(th=>th.addEventListener('click',()=>{
+  const k=th.dataset.key;Expenses.sortDir=Expenses.sortKey===k&&Expenses.sortDir==='asc'?'desc':'asc';Expenses.sortKey=k;Expenses.render();
+}));
+
+// ============================= PRODUCTS =============================
+const Products = {
+  KEY:'products',sortKey:'date',sortDir:'desc',editId:null,
+  getData(){return Utils.lsGet(this.KEY)},
+  saveData(d){Utils.lsSet(this.KEY,d)},
+  openForm(record=null){
+    this.editId=record?record.id:null;
+    const form=document.getElementById('productForm');
+    document.getElementById('prod-modalTitle').textContent=record?'Edit Product Expense':'Add Product Expense';
+    if(record){form.productName.value=record.productName||'';form.itemName.value=record.itemName||'';form.supplier.value=record.supplier||'';form.quantity.value=record.quantity||'';form.cost.value=record.cost||'';form.date.value=record.date||'';}
+    else{form.reset();form.date.value=Utils.today();}
+    Utils.openModal('productModal');form.productName.focus();
+  },
+  saveRecord(){
+    const form=document.getElementById('productForm');
+    const rec={id:this.editId||Utils.uid(),productName:form.productName.value.trim(),itemName:form.itemName.value.trim(),supplier:form.supplier.value.trim(),quantity:parseFloat(form.quantity.value)||0,cost:parseFloat(form.cost.value)||0,date:form.date.value};
+    if(!rec.productName||!rec.itemName||!rec.cost||!rec.date){Utils.toast('Please fill in all required fields.','error');return;}
+    let data=this.getData();
+    if(this.editId){data=data.map(d=>d.id===this.editId?rec:d);Utils.toast('Updated!','success');}
+    else{data.push(rec);Utils.toast('Product expense added!','success');}
+    this.saveData(data);Utils.closeModal('productModal');this.render();SheetsSync.autoSync('products');
+  },
+  deleteRecord(id){
+    const data=this.getData(),item=data.find(d=>d.id===id);
+    if(!item||!Utils.confirmDelete(item.productName))return;
+    this.saveData(data.filter(d=>d.id!==id));Utils.toast('Deleted.','info');this.render();SheetsSync.autoSync('products');
+  },
+  render(){
+    const all=this.getData(),total=Utils.sumBy(all,'cost');
+    document.getElementById('prod-totalCount').textContent=all.length+' records';
+    document.getElementById('prod-totalAmount').textContent=Utils.formatCurrency(total);
+    // Totals
+    const totals={};all.forEach(d=>{totals[d.productName]=(totals[d.productName]||0)+(parseFloat(d.cost)||0)});
+    const se=document.getElementById('productSummary');
+    if(se)se.innerHTML=Object.keys(totals).length===0?'<p style="font-size:13px;color:var(--text-muted)">Product totals will appear here.</p>':Object.entries(totals).map(([n,v])=>`<span class="product-total-badge" style="margin:3px">📦 ${Utils.esc(n)}: ${Utils.formatCurrency(v)}</span>`).join('');
+    let data=all;
+    const s=document.getElementById('prod-search')?.value.toLowerCase()||'';
+    if(s)data=data.filter(d=>d.productName?.toLowerCase().includes(s)||d.itemName?.toLowerCase().includes(s)||d.supplier?.toLowerCase().includes(s));
+    data=Utils.sortTable(data,this.sortKey,this.sortDir);
+    const tbody=document.getElementById('prod-tableBody');
+    tbody.innerHTML=data.length===0?'<tr><td colspan="7"><div class="empty-state"><div class="empty-icon">📦</div><p>No product expenses found.</p></div></td></tr>':data.map(d=>`<tr><td><span class="fw-600">${Utils.esc(d.productName)}</span></td><td>${Utils.esc(d.itemName)}</td><td class="td-muted">${Utils.esc(d.supplier||'—')}</td><td>${d.quantity||'—'}</td><td><span class="currency color-warning">${Utils.formatCurrency(d.cost)}</span></td><td class="td-muted">${Utils.formatDate(d.date)}</td><td><div class="td-actions"><button class="btn btn-sm btn-secondary btn-icon" onclick='Products.openForm(${JSON.stringify(d).replace(/'/g,"\\'")})'title="Edit">✏️</button><button class="btn btn-sm btn-danger btn-icon" onclick="Products.deleteRecord('${d.id}')"title="Delete">🗑️</button></div></td></tr>`).join('');
+  }
+};
+document.getElementById('productForm').addEventListener('submit',e=>{e.preventDefault();Products.saveRecord()});
+document.getElementById('prod-search').addEventListener('input',()=>Products.render());
+document.querySelectorAll('th[data-sort="prod"]').forEach(th=>th.addEventListener('click',()=>{
+  const k=th.dataset.key;Products.sortDir=Products.sortKey===k&&Products.sortDir==='asc'?'desc':'asc';Products.sortKey=k;Products.render();
+}));
+
+// ============================= MARKETING =============================
+const Marketing = {
+  KEY:'marketing',sortKey:'date',sortDir:'desc',editId:null,
+  getData(){return Utils.lsGet(this.KEY)},
+  saveData(d){Utils.lsSet(this.KEY,d)},
+  openForm(record=null){
+    this.editId=record?record.id:null;
+    const form=document.getElementById('marketingForm');
+    document.getElementById('mkt-modalTitle').textContent=record?'Edit Marketing Record':'Add Marketing / Ad Cost';
+    if(record){form.platform.value=record.platform||'Facebook';form.campaignName.value=record.campaignName||'';form.amount.value=record.amount||'';form.date.value=record.date||'';form.transactionId.value=record.transactionId||'';form.notes.value=record.notes||'';}
+    else{form.reset();form.date.value=Utils.today();}
+    Utils.openModal('marketingModal');form.platform.focus();
+  },
+  saveRecord(){
+    const form=document.getElementById('marketingForm');
+    const rec={id:this.editId||Utils.uid(),platform:form.platform.value,campaignName:form.campaignName.value.trim(),amount:parseFloat(form.amount.value)||0,date:form.date.value,transactionId:form.transactionId.value.trim(),notes:form.notes.value.trim()};
+    if(!rec.platform||!rec.amount||!rec.date){Utils.toast('Please fill in all required fields.','error');return;}
+    let data=this.getData();
+    if(this.editId){data=data.map(d=>d.id===this.editId?rec:d);Utils.toast('Updated!','success');}
+    else{data.push(rec);Utils.toast('Campaign added!','success');}
+    this.saveData(data);Utils.closeModal('marketingModal');this.render();SheetsSync.autoSync('marketing');
+  },
+  deleteRecord(id){
+    const data=this.getData(),item=data.find(d=>d.id===id);
+    if(!item||!Utils.confirmDelete(item.campaignName||item.platform))return;
+    this.saveData(data.filter(d=>d.id!==id));Utils.toast('Deleted.','info');this.render();SheetsSync.autoSync('marketing');
+  },
+  render(){
+    const all=this.getData(),total=Utils.sumBy(all,'amount');
+    document.getElementById('mkt-totalCount').textContent=all.length+' records';
+    document.getElementById('mkt-totalAmount').textContent=Utils.formatCurrency(total);
+    const pt={};all.forEach(d=>{pt[d.platform]=(pt[d.platform]||0)+(parseFloat(d.amount)||0)});
+    const pe=document.getElementById('platformSummary');
+    if(pe)pe.innerHTML=Object.keys(pt).length===0?'<p style="font-size:13px;color:var(--text-muted)">Platform spending will appear here.</p>':Object.entries(pt).map(([p,v])=>`<span class="badge ${Utils.platformBadge(p)}" style="margin:3px">${Utils.esc(p)}: ${Utils.formatCurrency(v)}</span>`).join('');
+    let data=all;
+    const s=document.getElementById('mkt-search')?.value.toLowerCase()||'';
+    if(s)data=data.filter(d=>d.platform?.toLowerCase().includes(s)||d.campaignName?.toLowerCase().includes(s)||d.transactionId?.toLowerCase().includes(s)||d.notes?.toLowerCase().includes(s));
+    data=Utils.sortTable(data,this.sortKey,this.sortDir);
+    const tbody=document.getElementById('mkt-tableBody');
+    tbody.innerHTML=data.length===0?'<tr><td colspan="7"><div class="empty-state"><div class="empty-icon">📣</div><p>No marketing records found.</p></div></td></tr>':data.map(d=>`<tr><td><span class="badge ${Utils.platformBadge(d.platform)}">${Utils.esc(d.platform)}</span></td><td><span class="fw-600">${Utils.esc(d.campaignName||'—')}</span></td><td><span class="currency color-accent">${Utils.formatCurrency(d.amount)}</span></td><td class="td-muted">${Utils.formatDate(d.date)}</td><td class="td-muted">${Utils.esc(d.transactionId||'—')}</td><td class="td-muted">${Utils.esc(Utils.truncate(d.notes||'—',30))}</td><td><div class="td-actions"><button class="btn btn-sm btn-secondary btn-icon" onclick='Marketing.openForm(${JSON.stringify(d).replace(/'/g,"\\'")})'title="Edit">✏️</button><button class="btn btn-sm btn-danger btn-icon" onclick="Marketing.deleteRecord('${d.id}')"title="Delete">🗑️</button></div></td></tr>`).join('');
+  }
+};
+document.getElementById('marketingForm').addEventListener('submit',e=>{e.preventDefault();Marketing.saveRecord()});
+document.getElementById('mkt-search').addEventListener('input',()=>Marketing.render());
+document.querySelectorAll('th[data-sort="mkt"]').forEach(th=>th.addEventListener('click',()=>{
+  const k=th.dataset.key;Marketing.sortDir=Marketing.sortKey===k&&Marketing.sortDir==='asc'?'desc':'asc';Marketing.sortKey=k;Marketing.render();
+}));
+
+// ============================= REPORTS =============================
+function renderReports(){
+  const sections=[{key:'investments',label:'💼 Investments',amt:'amount'},{key:'expenses',label:'🧾 Business Expenses',amt:'amount'},{key:'products',label:'📦 Product Expenses',amt:'cost'},{key:'marketing',label:'📣 Marketing & Ads',amt:'amount'}];
+  const tbody=document.getElementById('rep-summaryTable');
+  if(tbody)tbody.innerHTML=sections.map(s=>{
+    const d=Utils.lsGet(s.key),t=Utils.sumBy(d,s.amt);
+    const last=[...d].sort((a,b)=>new Date(b.date)-new Date(a.date))[0];
+    return`<tr><td>${s.label}</td><td><span class="badge badge-blue">${d.length} records</span></td><td><span class="currency fw-600">${Utils.formatCurrency(t)}</span></td><td class="td-muted">${last?Utils.formatDate(last.date):'—'}</td></tr>`;
+  }).join('');
+}
+function clearSection(key,label){
+  if(confirm(`Delete all ${label} data? This cannot be undone.`)){localStorage.removeItem(key);Utils.toast(`${label} cleared.`,'info');renderReports();}
+}
+function clearAll(){
+  if(confirm('Delete ALL financial data? This is permanent!')){['investments','expenses','products','marketing'].forEach(k=>localStorage.removeItem(k));Utils.toast('All data cleared.','info');renderReports();}
+}
+
+// ============================= SETTINGS =============================
+function loadSettings(){
+  const s=SheetsSync.getSettings();
+  if(s.spreadsheetId)document.getElementById('spreadsheetId').value=s.spreadsheetId;
+  if(s.accessToken)document.getElementById('accessToken').value=s.accessToken;
+  document.getElementById('autoSyncToggle').checked=!!s.autoSync;
+  const lt=document.getElementById('lastSyncTime');
+  if(lt)lt.textContent=s.lastSync?new Date(s.lastSync).toLocaleString():'Never';
+  if(s.spreadsheetId){const l=document.getElementById('sheetLink');if(l)l.href=`https://docs.google.com/spreadsheets/d/${s.spreadsheetId}/edit`;}
+  if(s.sheetTitle){const sn=document.getElementById('sheetName');if(sn)sn.textContent=s.sheetTitle;}
+  updateStatusCard(s.connected,s.sheetTitle);
+  SheetsSync.updateSyncUI();
+}
+function updateStatusCard(connected,title){
+  const t=document.getElementById('statusText'),i=document.getElementById('statusIcon'),m=document.getElementById('statusMeta'),c=document.getElementById('statusCard');
+  if(connected){if(t)t.textContent='Connected';if(i)i.textContent='✅';if(m)m.textContent=title||'Google Sheets';if(c)c.style.borderTop='3px solid var(--success)';}
+  else{if(t)t.textContent='Not Connected';if(i)i.textContent='🔌';if(m)m.textContent='Configure below';if(c)c.style.borderTop='';}
+}
+async function testConnection(){
+  const id=document.getElementById('spreadsheetId').value.trim();
+  const token=document.getElementById('accessToken').value.trim();
+  const el=document.getElementById('tokenStatus');
+  if(!id||!token){el.className='token-status bad';el.textContent='❌ Please enter both fields.';return;}
+  SheetsSync.saveSettings({...SheetsSync.getSettings(),spreadsheetId:id,accessToken:token});
+  el.className='token-status none';el.textContent='⏳ Testing…';
+  try{
+    const title=await SheetsSync.testConnection();
+    el.className='token-status ok';el.textContent=`✅ Connected! Sheet: "${title}"`;
+    const sn=document.getElementById('sheetName');if(sn)sn.textContent=title;
+    const s=SheetsSync.getSettings();s.sheetTitle=title;s.connected=true;SheetsSync.saveSettings(s);
+    updateStatusCard(true,title);
+  }catch(err){el.className='token-status bad';el.textContent=`❌ ${err.message}`;updateStatusCard(false);}
+}
+function saveCredentials(){
+  const id=document.getElementById('spreadsheetId').value.trim();
+  const token=document.getElementById('accessToken').value.trim();
+  if(!id||!token){Utils.toast('Please fill both fields.','error');return;}
+  SheetsSync.saveSettings({...SheetsSync.getSettings(),spreadsheetId:id,accessToken:token});
+  Utils.toast('Settings saved!','success');
+}
+function clearCredentials(){
+  if(!confirm('Clear Google Sheets credentials?'))return;
+  SheetsSync.saveSettings({});
+  document.getElementById('spreadsheetId').value='';document.getElementById('accessToken').value='';
+  document.getElementById('tokenStatus').className='token-status none';document.getElementById('tokenStatus').textContent='🔌 Not tested yet';
+  updateStatusCard(false);Utils.toast('Credentials cleared.','info');
+}
+function toggleAutoSync(cb){const s=SheetsSync.getSettings();s.autoSync=cb.checked;SheetsSync.saveSettings(s);Utils.toast(cb.checked?'Auto-sync enabled!':'Auto-sync disabled.','info');}
+async function manualSync(){
+  if(!SheetsSync.isConfigured()){Utils.toast('Please configure Google Sheets credentials first.','error');return;}
+  const btn=document.getElementById('btnSyncNow');if(btn){btn.textContent='⏳ Syncing…';btn.disabled=true;}
+  await SheetsSync.syncAll(true);
+  if(btn){btn.textContent='🔄 Sync Now';btn.disabled=false;}
+  loadSettings();
+}
+
+// ============================= INIT =============================
+Dashboard.init();
+SheetsSync.updateSyncUI();
+</script>
+</body>
+</html>
